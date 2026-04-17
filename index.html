@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegoX - Secure Data Encapsulation</title>
+    <!-- Google Fonts for "The Ethereal Vault" UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .split-card-view {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="glow-orb primary-glow"></div>
+        <div class="glow-orb secondary-glow"></div>
+    </div>
+
+    <main class="vault-container">
+        <header class="vault-header">
+            <h1 class="display-title" data-text="[ STEGOX ]">[ STEGOX ]</h1>
+            <p class="subtitle">// SECURE_DATA_ENCAPSULATION //_</p>
+        </header>
+
+        <nav class="vault-nav">
+            <button class="nav-btn active" id="tab-image-enc">IMAGE ENCRYPT</button>
+            <button class="nav-btn" id="tab-image-dec">IMAGE DECRYPT</button>
+            <button class="nav-btn" id="tab-text-enc">TEXT ENCRYPT</button>
+            <button class="nav-btn" id="tab-text-dec">TEXT DECRYPT</button>
+            
+            <div style="margin-left: auto;">
+                <select id="theme-selector" class="theme-select">
+                    <option value="dark">Dark Theme (Vault)</option>
+                    <option value="light">Light Theme</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                </select>
+            </div>
+        </nav>
+
+        <!-- IMAGE ENCRYPT TAB -->
+        <section id="section-image-enc" class="content-section active">
+            <div class="split-card-view">
+                <div class="glass-card">
+                    <h2 class="card-title"><span class="hud-bracket">[</span> Encrypt Image Data <span class="hud-bracket">]</span></h2>
+                    <div class="form-group">
+                        <label>Cover Image</label>
+                        <div class="file-drop-zone" id="image-upload-zone">
+                            <span>Drop image or click to upload</span>
+                            <input type="file" id="cover-image-input" accept="image/png, image/jpeg" hidden>
+                        </div>
+                        <img id="image-preview-encrypt" class="preview-img hidden" alt="Cover preview">
+                    </div>
+                    <div class="form-group">
+                        <label>Secret Message</label>
+                        <textarea id="secret-message-input" placeholder="Enter text to hide..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Passphrase (Optional)</label>
+                        <input type="password" id="image-encrypt-key" placeholder="Encryption key">
+                    </div>
+                    <button class="primary-btn" id="btn-image-encrypt">ENCRYPT & HIDE</button>
+                    <div class="result-container hidden" id="image-result-container">
+                        <p class="success-text">Message successfully hidden.</p>
+                        <a id="download-stego-image" class="secondary-btn" download="stego-image.png">DOWNLOAD IMAGE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGE DECRYPT TAB -->
+        <section id="section-image-dec" class="content-section">
+            <div class="split-card-view">
+                <div class="glass-card">
+                    <h2 class="card-title"><span class="hud-bracket">[</span> Decrypt Image Data <span class="hud-bracket">]</span></h2>
+                    <div class="form-group">
+                        <label>Stego Image</label>
+                        <div class="file-drop-zone" id="stego-upload-zone">
+                            <span>Drop encoded image or click to upload</span>
+                            <input type="file" id="stego-image-input" accept="image/png" hidden>
+                        </div>
+                        <img id="image-preview-decrypt" class="preview-img hidden" alt="Stego preview">
+                    </div>
+                    <div class="form-group">
+                        <label>Passphrase (If used)</label>
+                        <input type="password" id="image-decrypt-key" placeholder="Decryption key">
+                    </div>
+                    <button class="primary-btn" id="btn-image-decrypt">EXTRACT & DECRYPT</button>
+                    <div class="form-group result-group hidden" id="image-decrypt-result-group">
+                        <label>Extracted Message</label>
+                        <textarea id="extracted-image-message" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEXT ENCRYPT TAB -->
+        <section id="section-text-enc" class="content-section">
+            <div class="split-card-view">
+                <div class="glass-card">
+                    <h2 class="card-title"><span class="hud-bracket">[</span> Encrypt Hidden Text <span class="hud-bracket">]</span></h2>
+                    <div class="form-group">
+                        <label>Public Cover Text</label>
+                        <textarea id="cover-text-input" placeholder="Enter a normal looking text..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Secret Message</label>
+                        <textarea id="text-secret-message-input" placeholder="Enter text to hide inside..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Passphrase (Optional)</label>
+                        <input type="password" id="text-encrypt-key" placeholder="Encryption key">
+                    </div>
+                    <button class="primary-btn" id="btn-text-encrypt">ENCODE IN TEXT</button>
+                    <div class="form-group result-group hidden" id="text-result-container">
+                        <label>Encoded Text</label>
+                        <div class="copy-container">
+                            <textarea id="encoded-text-output" readonly></textarea>
+                            <button class="icon-btn" id="btn-copy-text" title="Copy to clipboard">📋</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEXT DECRYPT TAB -->
+        <section id="section-text-dec" class="content-section">
+            <div class="split-card-view">
+                <div class="glass-card">
+                    <h2 class="card-title"><span class="hud-bracket">[</span> Decrypt Hidden Text <span class="hud-bracket">]</span></h2>
+                    <div class="form-group">
+                        <label>Encoded Text</label>
+                        <textarea id="stego-text-input" placeholder="Paste the text containing hidden message..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Passphrase (If used)</label>
+                        <input type="password" id="text-decrypt-key" placeholder="Decryption key">
+                    </div>
+                    <button class="primary-btn" id="btn-text-decrypt">DECODE TEXT</button>
+                    <div class="form-group result-group hidden" id="text-decrypt-result-group">
+                        <label>Extracted Message</label>
+                        <textarea id="extracted-text-message" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <canvas id="hidden-canvas" style="display: none;"></canvas>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
